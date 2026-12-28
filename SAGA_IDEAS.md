@@ -150,3 +150,18 @@ Source revision: Default branch `main` at [`0d356a5f9aee`](https://github.com/hr
 5. In DrawnRune.__str__ use a neutral reversal marker without a separate rune glyph that could be mistaken for an extra draw; check a reversed and nonreversed fixture string.
 6. In renderer.py render_rune_stave either honor its width argument when padding rows or remove the unused parameter in a compatibility-managed revision; check two requested widths for a known and fallback glyph.
 7. In renderer.py render_rune_card introduce terminal-column-aware wrapping for long metadata labels, retaining the box border under display-width differences; compare a short label and a synthetic wide-character label.
+
+## 2026-12-28
+
+Default branch `main` at [`cb4ceed5309e`](https://github.com/hrabanazviking/runavel/tree/cb4ceed5309e5f4b70ed829e8513b72c8a21316b); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source/document review; static, proposal only; cumulative SAGA_IDEAS.md checked.
+
+1. In runavel/cipher.py RunicCipher._encode_wyrd handle Unicode uppercase expansion before ord (for example sharp-S uppercases to two code points), with an explicit normalization or unknown marker rule; compare composed and expansion cases.
+2. In _encode_shift process recognized digraphs before successful single-character matches, so common th/ng pairs are not accidentally unreachable through the current fallback-only digraph branch; pin a versioned resolution policy and test ordinary digraph and single-letter fixtures.
+3. In _char_to_base_rune and _phoneme_to_rune specify precedence for ambiguous direct versus alternate phoneme mappings and use a single lookup contract for the shift path, avoiding divergent case handling; test a table of uppercase alternate phonemes.
+4. In RunicCipher.analyze distinguish the documented unknown rune marker from an unrelated unknown character, allowing tooling to identify encoder substitution loss; check marker, punctuation, and ordinary non-rune codepoint.
+5. In runavel/divination.py Spread.__str__ use the actual terminal display width for long questions, rather than expanding a fixed decorative boundary without indication; snapshot two neutral lengths and wide Unicode characters.
+6. In runavel/divination.py Divination.interpret allow an explicit documented summary mode for individual rune descriptions that currently truncate at 44 characters, enabling full text for accessible terminal users; compare concise and full fixture without changing readings.
+
+Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
