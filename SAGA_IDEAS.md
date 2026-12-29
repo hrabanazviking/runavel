@@ -165,3 +165,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 6. In runavel/divination.py Divination.interpret allow an explicit documented summary mode for individual rune descriptions that currently truncate at 44 characters, enabling full text for accessible terminal users; compare concise and full fixture without changing readings.
 
 Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
+
+## 2026-12-29
+
+Default branch `main` at [`4a16f1291cef`](https://github.com/hrabanazviking/runavel/tree/4a16f1291cef9ff731cfed2197968fc1559041ee); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: runavel/svg_renderer.py; cumulative SAGA_IDEAS.md checked.
+
+1. In runavel/svg_renderer.py SVGOptions validate minimum positive card dimensions before scale math, avoiding negative border sizes or zero divisors; check narrow invalid and ordinary valid sizes.
+2. In render_rune_svg center the scaled 100-unit path using its actual scaled width rather than unscaled 50-unit offset; parse the transform and check the center for two card dimensions.
+3. In render_rune_svg allocate bottom metadata rows dynamically or validate that available height fits all rows, avoiding clipped Wyrd/position text; check compact and default card bounding extents.
+4. In render_bindrune_svg report unresolved component names rather than silently omitting them from an apparently complete composition; test a mixed known/unknown list.
+5. In render_bindrune_svg move fallback glyph generation outside the per-rune loop or render just the missing glyph, preventing duplicate overlays when multiple paths lack data; check a synthetic missing-path fixture.
+6. In render_bindrune_svg reserve enough height for wrapped meaning lines and combined Wyrd caption before choosing stave bottom; check a multi-component composition with long labels.
+7. In _wrap_text break or explicitly flag indivisible long words beyond max_chars and validate the argument as positive, preserving layout on long names; check whitespace and a single long token.
+8. In render_rune_circle_svg validate radius as positive and apply a documented upper bound before calculating canvas size; test zero, negative and ordinary radius.
+9. In _svg_header and SVGOptions centralize validated XML attribute formatting so legal punctuation in custom theme strings doesn't produce malformed SVG; parse benign custom font/color fixtures.
+10. In render_rune_svg add a descriptive SVG title element independent of visible metadata, improving access when visuals are hidden; parse a metadata-off card and verify accessible label.
+
+Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
