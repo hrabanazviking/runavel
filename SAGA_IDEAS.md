@@ -184,3 +184,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: runavel
 10. In render_rune_svg add a descriptive SVG title element independent of visible metadata, improving access when visuals are hidden; parse a metadata-off card and verify accessible label.
 
 Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
+
+
+## 2026-12-30
+
+Default branch `main` at [`788c8cd686fd`](https://github.com/hrabanazviking/runavel/tree/788c8cd686fd76cbe2e64015e10a9500f61c2808); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample: runavel/divination.py, runavel/cipher.py; cumulative SAGA_IDEAS.md reviewed; no execution.
+
+1. **runavel/divination.py Divination.interpret** — Handle empty Spread explicitly rather than max on empty tally.
+   - Payoff: Readable invalid-spread error.
+   - Check: Construct empty spread.
+2. **runavel/divination.py Divination.interpret** — Report ties in elemental dominance rather than arbitrary first element.
+   - Payoff: Preserve multi-element readings.
+   - Check: Use equal elemental counts in swapped orders.
+3. **runavel/divination.py SpreadType.FULL_FUTHARK** — Add explicit supported-mode list or implement full spread method before advertising the enum.
+   - Payoff: Clarify selectable operation contract.
+   - Check: Assert advertised types correspond to callable methods.
+4. **runavel/divination.py draw_single/draw_three_aett** — Offer consistent explicit reversal option across spread modes.
+   - Payoff: Support identical reader preference.
+   - Check: Use seeded draws with reversals disabled across types.
+5. **runavel/divination.py Spread** — Validate rune count and position uniqueness against spread type at construction or interpretation.
+   - Payoff: Avoid mislabeling malformed manually prepared spreads.
+   - Check: Compare duplicate position and correct three-rune fixture.
+6. **runavel/divination.py Divination.interpret** — Expose structured tally and reduced Wyrd as independent data before formatting.
+   - Payoff: Allow accessible/non-terminal clients to reuse values.
+   - Check: Compare structured result and rendered labels.
+7. **runavel/cipher.py _encode_substitution** — Expose lossiness metadata for phoneme expansions or many-to-one mappings.
+   - Payoff: Do not imply text-exact decoding.
+   - Check: Check q/x and a direct unambiguous mapping.
+8. **runavel/cipher.py _encode_shift** — Normalize shift key modulo actual alphabet length once on initialization.
+   - Payoff: Make arithmetic and displayed key consistent.
+   - Check: Compare keys -1 and alphabet-length minus one.
+9. **runavel/cipher.py _encode_shift** — Use same digraph precedence as substitution mode.
+   - Payoff: Avoid inconsistent phonetic tokenization between modes.
+   - Check: Compare th/ng token counts before and after shifting.
+10. **runavel/cipher.py RunicCipher.analyze** — Provide explicit entry for unrecognized characters rather than silently omitting their span.
+   - Payoff: Allow callers to locate unsupported input.
+   - Check: Analyze mixed rune and ordinary symbol.
+
+Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
+
