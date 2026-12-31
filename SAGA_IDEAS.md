@@ -225,3 +225,19 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample
 
 Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`31870c51875b`](https://github.com/hrabanazviking/runavel/tree/31870c51875b2060ffcfad7c2748f4aa93fb3e4b); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **runavel/cli.py _resolve_format** — Expose format selection rationale in a structured optional diagnostic (extension vs explicit flag).
+   - Payoff: Makes export behavior clear.
+   - Check: Check matching and conflicting flags with temporary names.
+2. **runavel/svg_renderer.py render_bindrune_svg** — Distinguish repeated component runes that are intentional from redundant duplicate input through optional labeled multiplicity.
+   - Payoff: Makes composition legends intelligible.
+   - Check: Compare a repeated component and a distinct pair.
+
+Coverage note: 2 qualifying public proposals; bounded sample, no code changes or tests executed.
