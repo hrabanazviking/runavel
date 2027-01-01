@@ -241,3 +241,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Compare a repeated component and a distinct pair.
 
 Coverage note: 2 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`6cf1d95530a4`](https://github.com/hrabanazviking/runavel/tree/6cf1d95530a42620fad48604985ae191c2bfeb71); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **runavel/svg_renderer.py _svg_header** — Layout metadata: Include stable title/description and accessibility label distinct from visual glyphs.
+   - Payoff: Screen reader can interpret standalone SVG.
+   - Check: Parse SVG and check title/desc..
+2. **runavel/svg_renderer.py SVGOptions** — Finite stroke widths: Validate finite nonnegative stroke and margin settings before geometry calculations.
+   - Payoff: Invalid style produces clear errors.
+   - Check: Mock NaN and valid half-width..
+3. **runavel/cipher.py _encode_substitution** — Canonical Unicode normalization: Normalize composed/decomposed Latin input before phoneme processing while retaining unknown policy.
+   - Payoff: Equivalent spellings map consistently.
+   - Check: Compare composed and decomposed accented text..
+4. **runavel/cipher.py decode** — Explicit many-to-one examples: Publish normalized round-trip guarantees, separate phonetic from literal identity in API docs.
+   - Payoff: Users understand noninvertible punctuation and mapping.
+   - Check: Check two equivalent phonetic spellings..
+5. **runavel/cipher.py _phoneme_to_rune** — Registry invariants: Validate primary and alternate mappings point to recognized alphabet entries.
+   - Payoff: Data changes cannot yield orphan runes.
+   - Check: Synthetic missing alternate target..
+6. **runavel/runes.py ELDER_FUTHARK** — Document alphabet completeness: Check exactly 24 distinct canonical positions and 8 per group, rather than trusting each entry.
+   - Payoff: Incomplete dataset gets actionable validation.
+   - Check: Fixture missing one entry while remaining entries unique..
+7. **runavel/runes.py Rune.keywords** — Typed keyword collection: Narrow annotation to tuple of strings and validate nonempty normalized phrases.
+   - Payoff: Improves structured export tooling.
+   - Check: Fixture blank or nonstring keyword..
+8. **runavel/runes.py RUNES_BY_ELEMENT** — Partition completeness: Verify all data elements are represented in declared element vocabulary.
+   - Payoff: New classification isn't silently omitted.
+   - Check: Fixture rune with misspelled element..
+9. **runavel/runes.py Rune.inverse** — Reversal metadata: Distinguish absent inverse metadata from explicitly nonreversible entry if future reference sources introduce gaps.
+   - Payoff: Imported uncertainty does not become categorical claim.
+   - Check: Compare declared irreversible and unknown inverse fixture..
+10. **runavel/runes.py Rune.unicode** — Glyph shape validation: Specify one codepoint per canonical glyph and a separate display alias field if needed.
+   - Payoff: Lookup and render remain stable.
+   - Check: Fixture accidental multi-codepoint canonical field..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
