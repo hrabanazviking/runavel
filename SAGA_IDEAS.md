@@ -281,3 +281,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Fixture accidental multi-codepoint canonical field..
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-02
+
+Default branch `main` at [`a76f795e3137`](https://github.com/hrabanazviking/runavel/tree/a76f795e3137a3bfc5c7831a695f9da7234af75b); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **runavel/renderer.py** — Missing stave indication: Label the fallback as glyph-only rather than silently suggesting that a stave representation was available
+   - Payoff: Distinguishes absent artwork from a supported visualization
+   - Check: Test a rune with an art entry and a benign missing entry.
+2. **runavel/__init__.py __all__** — Public export fixture: Add a static export-surface snapshot covering names declared in __all__ and their documented module identities
+   - Payoff: Detects accidental disappearance of a supported import
+   - Check: Compare expected export names in a harmless installed package fixture.
+3. **runavel/cli.py cmd_render_bindrune** — Glyph identity parity: Accept the same documented rune name or Unicode symbol form as cmd_render_rune, using a shared input resolver
+   - Payoff: Keeps individual and composite render commands consistent
+   - Check: Compare a valid rune name and its Unicode glyph in both command validators.
+4. **runavel/cipher.py RunicCipher.analyze** — Source character position: Include a source character offset in structured analysis entries, allowing editors to tie displayed metadata to the location in the input
+   - Payoff: Supports interactive highlighting without reconstructing positions
+   - Check: Compare symbolic text containing spaces and punctuation against entry offsets.
+5. **runavel/svg_renderer.py module output contract** — Optional renderer dependency parity: Align module introductory documentation naming Pillow with actual PNG implementation and documented installation extra
+   - Payoff: Prevents mistaken installation troubleshooting
+   - Check: Check package metadata and implementation import paths against docs.
+6. **runavel/svg_renderer.py save_png** — Truthful fallback: Return an explicit unsupported-renderer outcome when neither conversion backend can render the actual SVG rather than reporting a blank image as successful
+   - Payoff: Prevents incorrect exported artwork
+   - Check: Use stub backends that cannot convert a known SVG and verify no success receipt.
+7. **runavel/svg_renderer.py save_png** — Temporary conversion ownership: Use a uniquely allocated temporary SVG with cleanup limited to that file rather than deriving an intermediate name from the destination suffix
+   - Payoff: Prevents ordinary conversion from replacing an unrelated neighboring SVG
+   - Check: Use a mock output directory with a pre-existing same-basename SVG.
+8. **runavel/svg_renderer.py save_png** — PNG dimension parity: Honor or explicitly reject requested output dimensions in the secondary conversion path, rather than only in the CairoSVG branch
+   - Payoff: Makes output sizing consistent across optional backends
+   - Check: Compare mocked converter dimension receipts for one requested size.
+9. **runavel/svg_renderer.py render_all_rune_cards** — Direct batch format validation: Reject unsupported format arguments in render_all_rune_cards rather than silently selecting SVG
+   - Payoff: Makes library callers aware of invalid format selection
+   - Check: Compare a documented and invalid mock format.
+10. **runavel/cli.py cmd_render_spread** — Pure stdout payload: Suppress or reroute additional interpretation output on cmd_render_spread's explicit stdout path so a consumer receives one complete SVG document
+   - Payoff: Keeps generated output directly parseable when piping to another tool
+   - Check: Use fake rendering and capture stdout to verify one parseable XML document.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
